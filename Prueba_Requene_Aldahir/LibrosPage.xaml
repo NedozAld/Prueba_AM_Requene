@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Prueba_Requene_Aldahir.LibrosPage"
+             Title="Libros">
+    <Grid Padding="16" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*" RowSpacing="8">
+        <Grid ColumnDefinitions="*,Auto">
+            <Label x:Name="lblAutor" FontSize="22" FontAttributes="Bold" VerticalOptions="Center" TextColor="#263238" />
+            <Button Grid.Column="1" Text="← Autores" Clicked="VolverAutores_Clicked" />
+        </Grid>
+        <Entry x:Name="txtTitulo" Grid.Row="1" Placeholder="Título del libro" />
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Entry x:Name="txtAnio" Placeholder="Año" Keyboard="Numeric" />
+            <Entry x:Name="txtGenero" Grid.Column="1" Placeholder="Género" />
+        </Grid>
+        <Button Grid.Row="3" Text="Agregar / guardar libro" Clicked="Agregar_Clicked"
+                BackgroundColor="#315C4B" TextColor="White" />
+        <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="8">
+            <SearchBar x:Name="buscarLibro" Placeholder="Buscar libro" TextChanged="BuscarLibro_TextChanged" />
+            <Picker x:Name="ordenarPor" Grid.Column="1" Title="Ordenar por" SelectedIndex="0" SelectedIndexChanged="OrdenarPor_Changed">
+                <Picker.Items>
+                    <x:String>Título A-Z</x:String>
+                    <x:String>Año</x:String>
+                </Picker.Items>
+            </Picker>
+        </Grid>
+        <CollectionView x:Name="lista" Grid.Row="5">
+            <CollectionView.EmptyView>
+                <Label Text="Este autor todavía no tiene libros." HorizontalOptions="Center" VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="12" Margin="0,4" StrokeShape="RoundRectangle 8">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding Titulo}" FontSize="18" FontAttributes="Bold" TextColor="#263238" />
+                            <Label Text="{Binding Anio, StringFormat='Año: {0}'}" FontSize="14" TextColor="#546E7A" />
+                            <Label Text="{Binding Genero, StringFormat='Género: {0}'}" FontSize="14" TextColor="#546E7A" />
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                                <Button Text="Editar" Clicked="Editar_Clicked" />
+                                <Button Grid.Column="1" Text="Eliminar" Clicked="Eliminar_Clicked" BackgroundColor="#A94442" TextColor="White" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
