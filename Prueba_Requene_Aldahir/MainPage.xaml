@@ -2,7 +2,8 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Prueba_Requene_Aldahir.MainPage"
-             Title="Autores">
+             Title="Autores"
+             NavigationPage.HasNavigationBar="True">
     <Grid Padding="16" RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="10">
         <Label Text="Biblioteca · Autores" FontSize="26" FontAttributes="Bold" TextColor="#263238" />
         <Entry x:Name="txtNombre" Grid.Row="1" Placeholder="Nombre del autor" />

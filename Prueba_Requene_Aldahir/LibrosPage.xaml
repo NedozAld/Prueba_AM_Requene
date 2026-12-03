@@ -2,12 +2,13 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Prueba_Requene_Aldahir.LibrosPage"
-             Title="Libros">
+             Title="Libros"
+             NavigationPage.HasNavigationBar="True">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Autores" Order="Primary" Clicked="VolverAutores_Clicked" />
+    </ContentPage.ToolbarItems>
     <Grid Padding="16" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*" RowSpacing="8">
-        <Grid ColumnDefinitions="*,Auto">
-            <Label x:Name="lblAutor" FontSize="22" FontAttributes="Bold" VerticalOptions="Center" TextColor="#263238" />
-            <Button Grid.Column="1" Text="← Autores" Clicked="VolverAutores_Clicked" />
-        </Grid>
+        <Label x:Name="lblAutor" FontSize="22" FontAttributes="Bold" VerticalOptions="Center" TextColor="#263238" />
         <Entry x:Name="txtTitulo" Grid.Row="1" Placeholder="Título del libro" />
         <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="8">
             <Entry x:Name="txtAnio" Placeholder="Año" Keyboard="Numeric" />

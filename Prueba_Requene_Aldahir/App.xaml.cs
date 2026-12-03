@@ -9,6 +9,12 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        return new Window(new NavigationPage(new MainPage()));
+        var navigationPage = new NavigationPage(new MainPage())
+        {
+            BarBackgroundColor = Color.FromArgb("#315C4B"),
+            BarTextColor = Colors.White
+        };
+
+        return new Window(navigationPage);
     }
 }

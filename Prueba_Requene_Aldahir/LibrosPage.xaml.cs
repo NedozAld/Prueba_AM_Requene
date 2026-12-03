@@ -10,6 +10,7 @@ public partial class LibrosPage : ContentPage
     {
         InitializeComponent();
         _autor = autorSeleccionado;
+        Title = "Libros";
         lblAutor.Text = "Libros de: " + _autor.Nombre;
         Cargar();
     }
